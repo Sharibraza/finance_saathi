@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FinanceSaathi Design System - Modern 3D Dark Theme */
+
+@layer base {
+  :root {
+    /* Primary - Vibrant cyan/teal */
+    --primary: 180 100% 50%;
+    --primary-foreground: 222 47% 5%;
+    --primary-light: 175 84% 45%;
+    
+    /* Accent - Electric amber/gold */
+    --accent: 38 100% 55%;
+    --accent-foreground: 222 47% 5%;
+    
+    /* Background - Deep dark with blue tint */
+    --background: 230 25% 5%;
+    --foreground: 210 40% 98%;
+    
+    /* Cards - Glassmorphism dark */
+    --card: 230 25% 10%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 230 25% 10%;
+    --popover-foreground: 210 40% 98%;
+    
+    /* Secondary - Slightly lighter dark */
+    --secondary: 230 25% 15%;
+    --secondary-foreground: 210 40% 98%;
+    
+    /* Muted */
+    --muted: 230 25% 18%;
+    --muted-foreground: 215 16% 65%;
+    
+    /* Semantic colors */
+    --success: 160 84% 45%;
+    --success-foreground: 222 47% 5%;
+    
+    --warning: 38 92% 50%;
+    --warning-foreground: 222 47% 5%;
+    
+    --destructive: 350 89% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Borders - subtle glow */
+    --border: 230 25% 20%;
+    --input: 230 25% 15%;
+    --ring: 180 100% 50%;
+    
+    --radius: 1rem;
+    
+    /* Sidebar */
+    --sidebar-background: 230 25% 4%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 222 47% 5%;
+    --sidebar-accent: 230 25% 15%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 230 25% 18%;
+    --sidebar-ring: 180 100% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(180 100% 50%) 0%, hsl(200 100% 60%) 100%);
+    --gradient-accent: linear-gradient(135deg, hsl(38 100% 55%) 0%, hsl(30 100% 50%) 100%);
+    --gradient-hero: radial-gradient(ellipse at top, hsl(230 25% 12%) 0%, hsl(230 25% 5%) 70%);
+    --gradient-card: linear-gradient(145deg, hsl(230 25% 15% / 0.6) 0%, hsl(230 25% 8% / 0.4) 100%);
+    
+    /* 3D Shadows */
+    --shadow-sm: 0 2px 8px hsl(0 0% 0% / 0.3);
+    --shadow-md: 0 8px 24px hsl(0 0% 0% / 0.4);
+    --shadow-lg: 0 16px 48px hsl(0 0% 0% / 0.5);
+    --shadow-glow: 0 0 30px hsl(180 100% 50% / 0.3);
+    --shadow-glow-accent: 0 0 30px hsl(38 100% 55% / 0.3);
+  }
+
+  .dark {
+    /* Same as root - already dark theme */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    background: hsl(230 25% 5%);
+    background-image: 
+      radial-gradient(ellipse at 20% 20%, hsl(180 100% 50% / 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, hsl(38 100% 55% / 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, hsl(230 25% 8%) 0%, hsl(230 25% 5%) 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .gradient-accent {
+    background: var(--gradient-accent);
+  }
+  
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  
+  .shadow-glow-accent {
+    box-shadow: var(--shadow-glow-accent);
+  }
+
+  .glass {
+    background: hsl(230 25% 10% / 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(230 25% 25% / 0.3);
+  }
+
+  .glass-card {
+    background: linear-gradient(145deg, hsl(230 25% 15% / 0.6) 0%, hsl(230 25% 10% / 0.4) 100%);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(180 100% 50% / 0.1);
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  .card-3d-inner {
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .card-3d:hover .card-3d-inner {
+    transform: translateY(-10px) rotateX(5deg);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(180 100% 60%) 0%, hsl(38 100% 55%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .border-glow {
+    position: relative;
+  }
+
+  .border-glow::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, hsl(180 100% 50% / 0.5) 0%, hsl(38 100% 55% / 0.5) 100%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .border-glow:hover::before {
+    opacity: 1;
+  }
+
+  /* Scroll animations */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .animate-slide-left {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .animate-slide-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .animate-slide-right {
+    opacity: 0;
+    transform: translateX(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .animate-slide-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
