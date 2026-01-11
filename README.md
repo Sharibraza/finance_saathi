@@ -119,6 +119,8 @@ finance_saathi/
 │   ├── config.toml
 │   ├── functions/
 │   ├── migrations/
+├── docs/
+│   ├── ARCHITECTURE.md
 ├── tailwind.config.ts
 ├── tsconfig.app.json
 ├── tsconfig.json
@@ -127,6 +129,17 @@ finance_saathi/
 
 
 ```
+
+
+## 🏗️ Architecture
+
+For a detailed overview of the application architecture and data flow, see the [Architecture Documentation](docs/ARCHITECTURE.md).
+
+**Tech Stack:**
+- **Frontend**: React + TypeScript + TailwindCSS
+- **Backend**: Supabase (PostgreSQL, Authentication, Edge Functions)
+- **Build Tool**: Vite
+- **Deployment**: Vercel (Frontend) + Supabase Cloud (Backend)
 
 
 ## 🤝 Contributing
