@@ -75,31 +75,50 @@ The frontend communicates with Supabase through the initialized client (`@/integ
 #### Authentication Requests
 ```typescript
 // Login
-await supabase.auth.signInWithPassword({ email, password })
+const { data, error } = await supabase.auth.signInWithPassword({ 
+  email, 
+  password 
+});
 
 // Register
-await supabase.auth.signUp({ email, password })
+const { data, error } = await supabase.auth.signUp({ 
+  email, 
+  password 
+});
 
 // Session management
-await supabase.auth.getSession()
+const { data: { session } } = await supabase.auth.getSession();
 ```
 
 #### Database Operations
 ```typescript
 // Insert data
-await supabase.from("goals").insert({ user_id, title, amount })
+const { data, error } = await supabase
+  .from("goals")
+  .insert({ user_id, title, amount });
 
 // Query data
-await supabase.from("transactions").select("*").eq("user_id", userId)
+const { data, error } = await supabase
+  .from("transactions")
+  .select("*")
+  .eq("user_id", userId);
 
 // Delete data
-await supabase.from("goals").delete().eq("id", goalId)
+const { error } = await supabase
+  .from("goals")
+  .delete()
+  .eq("id", goalId);
 ```
 
 #### Edge Functions
 ```typescript
 // Call AI Coach function
-await supabase.functions.invoke("ai-coach", { body: { message } })
+const { data, error } = await supabase.functions.invoke("ai-coach", { 
+  body: { 
+    message,
+    conversationHistory 
+  } 
+});
 ```
 
 ### Step 3: Supabase Backend Processes Requests
@@ -234,5 +253,5 @@ finance_saathi/
 
 ---
 
-**Last Updated**: January 2026  
-**Version**: 1.0.0
+**Last Updated**: January 11, 2026  
+**Version**: 0.0.0
