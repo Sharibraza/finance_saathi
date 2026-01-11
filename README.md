@@ -1,4 +1,4 @@
-# 💰 FinanceSaathi — AI Financial Companion
+# 💰[FinanceSaathi](https://financesaathi.vercel.app/) — AI Financial Companion
 
 
 **FinanceSaathi**
@@ -8,7 +8,7 @@ FinanceSaathi is a smart financial assistant designed to help users manage, trac
 > Built to make money management simple, organized, and actionable.
 
 
----
+
 
 
 
@@ -68,12 +68,12 @@ FinanceSaathi is a smart financial assistant designed to help users manage, trac
 
 1. **Clone the repository**
 ```bash
-   git clone https://github.com/Sharibraza/FinanceSaathi.git
+   git clone https://github.com/Sharibraza/finance_saathi.git
 ```
 
 2. **Navigate to the project directory**
 ```bash
-   cd FinanceSaathi
+   cd finance_saathi
 ```
    
 3.**Install dependencies**
@@ -93,7 +93,7 @@ npm run dev
 ## 📂 Project Structure 
 
 ```text
-FinanceSaathi/
+finance_saathi/
 ├── .gitignore
 ├── README.md
 ├── bun.lockb
@@ -152,7 +152,8 @@ This project is open source and available for use.
 
 ## 👨‍💻 Author : [@Sharibraza](https://github.com/Sharibraza)
 
-- Repository: [FinanceSaathi](https://github.com/Sharibraza/FinanceSaathi)
+- Repository : [finance_saathi](https://github.com/Sharibraza/FinanceSaathi)
+- Deployed Link : [Link](https://financesaathi.vercel.app/)
   
 ---
 
