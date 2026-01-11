@@ -1,0 +1,33 @@
+flowchart TD
+    Start([User]) -->|Interacts with UI| Frontend[Frontend Layer<br/>React + TypeScript + TailwindCSS]
+    
+    Frontend -->|1. Authentication Request| AuthAPI[Supabase Auth API]
+    Frontend -->|2. Database Query| DatabaseAPI[Supabase Database API]
+    Frontend -->|3. Storage Operation| StorageAPI[Supabase Storage API]
+    Frontend -->|4. Edge Function Call| EdgeAPI[Supabase Edge Functions]
+    
+    AuthAPI -->|Validate Credentials| Auth[Authentication Service<br/>Login/Register/Session]
+    DatabaseAPI -->|Execute Query| DB[(PostgreSQL Database<br/>Goals, Transactions, Profiles)]
+    StorageAPI -->|File Operations| Storage[(Supabase Storage<br/>User Files)]
+    EdgeAPI -->|Process Request| EdgeFn[AI Coach Function<br/>Serverless Computing]
+    
+    Auth -->|Return JWT Token<br/>User Session| AuthAPI
+    DB -->|Return Query Results<br/>Data Rows| DatabaseAPI
+    Storage -->|Return File URL<br/>Upload Status| StorageAPI
+    EdgeFn -->|Return AI Response<br/>Processed Data| EdgeAPI
+    
+    AuthAPI -->|Response: Success/Error| Frontend
+    DatabaseAPI -->|Response: Data/Error| Frontend
+    StorageAPI -->|Response: URL/Error| Frontend
+    EdgeAPI -->|Response: Result/Error| Frontend
+    
+    Frontend -->|5. Update UI State<br/>Render Components| UI[User Interface<br/>Dashboard, Forms, Charts]
+    UI -->|Display Updated View| Start
+    
+    style Frontend fill:#3b82f6,stroke:#1e40af,stroke-width:3px,color:#fff
+    style Auth fill:#10b981,stroke:#059669,stroke-width:2px,color:#fff
+    style DB fill:#8b5cf6,stroke:#6d28d9,stroke-width:2px,color:#fff
+    style Storage fill:#f59e0b,stroke:#d97706,stroke-width:2px,color:#fff
+    style EdgeFn fill:#ec4899,stroke:#db2777,stroke-width:2px,color:#fff
+    style UI fill:#3b82f6,stroke:#1e40af,stroke-width:3px,color:#fff
+    style Start fill:#6366f1,stroke:#4f46e5,stroke-width:2px,color:#fff
