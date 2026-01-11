@@ -24,7 +24,7 @@ export function Hero() {
 
         {/* Headline */}
         <h1 className="mb-8 text-5xl font-bold leading-tight tracking-tight text-foreground md:text-6xl lg:text-7xl">
-           Master Money with Smartest{" "}
+           Master Your Money with Smartest{" "}
           <span className="text-gradient">
             AI Financial Companion
           </span>
