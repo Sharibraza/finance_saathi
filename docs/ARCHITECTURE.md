@@ -32,12 +32,12 @@ flowchart TD
     Frontend -->|1. Authentication Request| AuthAPI[Supabase Auth API]
     Frontend -->|2. Database Query| DatabaseAPI[Supabase Database API]
     Frontend -->|3. Storage Operation| StorageAPI[Supabase Storage API]
-    Frontend -->|4. Edge Function Call| EdgeAPI[Supabase Edge Functions]
+    Frontend -->|4. Ai Assistance| EdgeAPI[Google GEMINI API]
     
     AuthAPI -->|Validate Credentials| Auth[Authentication Service<br/>Login/Register/Session]
     DatabaseAPI -->|Execute Query| DB[(PostgreSQL Database<br/>Goals, Transactions, Profiles)]
     StorageAPI -->|File Operations| Storage[(Supabase Storage<br/>User Files)]
-    EdgeAPI -->|Process Request| EdgeFn[AI Coach Function<br/>Serverless Computing]
+    EdgeAPI -->|Process Request| EdgeFn[AI Coach Function<br/>]
     
     Auth -->|Return JWT Token<br/>User Session| AuthAPI
     DB -->|Return Query Results<br/>Data Rows| DatabaseAPI
